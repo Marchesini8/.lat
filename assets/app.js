@@ -356,6 +356,18 @@ const products = [
         searchLabel: "Samsung S20 FE 128GB",
         searchTerms: ["celular samsung s20", "galaxy s20 fe", "s20 fe 128gb", "samsung s20 128gb"],
         description: "Samsung Galaxy S20 FE com 128 GB de armazenamento. As fotos mostram o aparelho azul e a embalagem do modelo S20 FE."
+    },
+    {
+        id: 32,
+        slug: "tv-philco-55-smart",
+        category: "tecnologia",
+        title: "TV Philco 55 Smart",
+        price: 650.0,
+        image: "assets/tv-philco-55-smart.jpeg",
+        gallery: ["assets/tv-philco-55-smart.jpeg"],
+        searchLabel: "TV Philco 55 Smart",
+        searchTerms: ["tv philco", "philco 55", "smart tv philco", "televisao philco"],
+        description: "Smart TV Philco de 55 polegadas."
     }
 ];
 
