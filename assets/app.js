@@ -337,6 +337,7 @@ const products = [
         price: 500.0,
         image: "assets/ar-condicionado-samsung-18000-btu.png",
         gallery: ["assets/ar-condicionado-samsung-18000-btu.png"],
+        searchLabel: "Ar-condicionado Samsung",
         searchTerms: ["ar condicionado", "ar split", "samsung windfree", "18000 btu", "18.000 BTU/h", "220 V"],
         description: "Ar-condicionado split Samsung com capacidade de 18.000 BTU/h e alimentação 220 V."
     }
@@ -1428,6 +1429,12 @@ function getSearchSuggestions(rawQuery = "", limit = 6) {
     return findProductsByQuery(rawQuery).slice(0, limit);
 }
 
+function getProductSearchLabel(product) {
+    if (product.searchLabel) return product.searchLabel;
+    const words = String(product.title || "").trim().split(/\s+/);
+    return words.length > 3 ? `${words.slice(0, 3).join(" ")}…` : product.title;
+}
+
 function getProductById(productId) {
     return products.find((product) => product.id === productId) || null;
 }
@@ -1873,13 +1880,13 @@ function renderHomeShortcuts() {
     ];
 
     container.innerHTML = cards.map((card) => `
-        <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
-            <h3 class="text-[9px] leading-3 font-semibold text-[#333]">${card.title}</h3>
-            <div class="flex items-center justify-center h-[72px]">
-                <img src="${card.image}" alt="" aria-hidden="true" class="w-[72px] h-[72px] object-contain">
+        <div class="shortcut-card h-[210px] p-3 flex flex-col gap-2 hover:-translate-y-1 transition-transform">
+            <h3 class="text-[12px] leading-4 font-semibold text-[#333]">${card.title}</h3>
+            <div class="flex items-center justify-center h-[84px]">
+                <img src="${card.image}" alt="" aria-hidden="true" class="w-[84px] h-[84px] object-contain">
             </div>
-            <p class="text-[9px] text-[#333] leading-3 text-center">${card.copy}</p>
-            <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="${card.action}">${card.cta}</button>
+            <p class="text-[11px] text-[#333] leading-[1.35] text-center">${card.copy}</p>
+            <button class="shortcut-cta rounded-md py-1 text-[10px] leading-3 font-semibold mt-auto" onclick="${card.action}">${card.cta}</button>
         </div>
     `).join("");
 }
@@ -2070,7 +2077,7 @@ function renderSearchSuggestions() {
             <button class="search-suggestion-item" style="animation-delay:${index * 40}ms" onclick="openSearchSuggestion(${product.id})">
                 <span class="search-suggestion-icon" aria-hidden="true">⌕</span>
                 <span class="min-w-0">
-                    <span class="block text-[14px] font-normal text-[#333] leading-5 truncate">${product.title}</span>
+                    <span class="block text-[14px] font-normal text-[#333] leading-5 truncate">${getProductSearchLabel(product)}</span>
                 </span>
             </button>
         `).join("");
@@ -2601,6 +2608,30 @@ function openMobileMenu() {
     lucide.createIcons();
 }
 
+function dismissCookieNotice() {
+    localStorage.setItem("ml_cookie_preferences", JSON.stringify({ essential: true, analytics: false, savedAt: new Date().toISOString() }));
+    document.getElementById("cookie-notice")?.classList.add("hidden");
+    document.getElementById("cookie-settings")?.classList.add("hidden");
+}
+
+function openCookieSettings() {
+    document.getElementById("cookie-settings")?.classList.remove("hidden");
+    lucide.createIcons();
+}
+
+function saveCookieSettings() {
+    const analytics = Boolean(document.getElementById("cookie-analytics-toggle")?.checked);
+    localStorage.setItem("ml_cookie_preferences", JSON.stringify({ essential: true, analytics, savedAt: new Date().toISOString() }));
+    document.getElementById("cookie-settings")?.classList.add("hidden");
+    document.getElementById("cookie-notice")?.classList.add("hidden");
+}
+
+function initializeCookieNotice() {
+    if (!localStorage.getItem("ml_cookie_preferences")) {
+        document.getElementById("cookie-notice")?.classList.remove("hidden");
+    }
+}
+
 function closeMobileMenu() {
     document.getElementById("mobile-menu-drawer")?.classList.remove("is-open");
     if (!document.getElementById("checkout-modal")?.classList.contains("hidden")) return;
@@ -2644,6 +2675,7 @@ function showPage(pageId, triggerEl = null, options = {}) {
     }
 
     const nextPage = pageMap[pageId];
+    document.body.classList.toggle("auth-view", pageId === "auth");
     const currentPage = Object.values(pageMap).find((page) => page && !page.classList.contains("hidden"));
     const isRealPageChange = Boolean(nextPage && currentPage !== nextPage);
     const transitionDelay = skipAnimation || !isRealPageChange ? 0 : NAVIGATION_LOADING_MIN_MS;
@@ -4155,7 +4187,7 @@ async function resendRegisterCode() {
 function setAuthMode(mode) {
     appState.authMode = mode;
     const isRegister = mode === "register";
-    document.getElementById("auth-title").innerText = isRegister ? "Crie sua conta para continuar comprando" : "Entre na sua conta";
+    document.getElementById("auth-title").innerText = isRegister ? "Crie sua conta para continuar comprando" : "Digite seu e-mail ou telefone para iniciar sessão";
     document.getElementById("auth-subtitle").innerText = isRegister
         ? "Cadastre-se neste navegador com seu nome, e-mail e senha."
         : "Entre com seu e-mail e senha. Se ainda não tiver conta, criaremos uma com o nome identificado no e-mail.";
@@ -4163,7 +4195,7 @@ function setAuthMode(mode) {
     document.getElementById("auth-confirm-wrap").classList.toggle("hidden", !isRegister);
     document.getElementById("auth-code-wrap").classList.add("hidden");
     resetRegisterVerificationState(true);
-    document.getElementById("auth-submit-btn").innerText = isRegister ? "Criar conta" : "Entrar";
+    document.getElementById("auth-submit-btn").innerText = isRegister ? "Criar conta" : "Continuar";
     document.getElementById("auth-switch-label").innerText = isRegister ? "Já tem uma conta?" : "Ainda não tem uma conta?";
     document.getElementById("auth-switch-btn").innerText = isRegister ? "Entre" : "Criar conta";
     setAuthFeedback("");
@@ -4200,7 +4232,6 @@ function setAuthModeGoogleOnlyLegacyTwo(mode) {
 function openAuthPage(mode = "register", triggerEl = null) {
     setAuthMode(mode);
     showPage("auth", triggerEl);
-    initGoogleAuth();
 }
 
 function openProfileOrLogin(triggerEl = null) {
@@ -4370,6 +4401,9 @@ function renderHeaderAuthState() {
     document.getElementById("mobile-menu-login-link")?.classList.toggle("hidden", isLoggedIn);
     document.getElementById("mobile-menu-register-link")?.classList.toggle("hidden", isLoggedIn);
     document.getElementById("mobile-menu-logout-link")?.classList.toggle("hidden", !isLoggedIn);
+    document.getElementById("mobile-menu-guest-welcome")?.classList.toggle("hidden", isLoggedIn);
+    document.getElementById("mobile-menu-signed-in")?.classList.toggle("hidden", !isLoggedIn);
+    document.getElementById("mobile-menu-banner")?.classList.toggle("hidden", !isLoggedIn);
 
     const mobileUserName = document.getElementById("mobile-menu-user-name");
     const mobileAvatarImage = document.getElementById("mobile-menu-avatar-image");
@@ -5053,7 +5087,6 @@ function init() {
     renderSavedAddresses();
     resetSavedAddressForm();
     setAuthMode("register");
-    initGoogleAuth();
     initHeroCarousel();
     initMercadoPlaySection();
     document.getElementById("nav-account-btn")?.addEventListener("click", toggleDesktopAccountMenu);
@@ -5081,6 +5114,7 @@ function init() {
         showPage("home", null, { updateHistory: false });
     }
     writeNavigationState("replace");
+    initializeCookieNotice();
     lucide.createIcons();
 }
 
