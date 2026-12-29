@@ -202,7 +202,7 @@ async function loginLegacy({ email, password }) {
   return sanitizeUser(user);
 }
 
-async function login({ email, password }) {
+async function login({ email, password, name }) {
   const normalizedEmail = normalizeEmail(email);
   if (!normalizedEmail || !password) {
     throw buildError("E-mail e senha sao obrigatorios", 400);
@@ -211,6 +211,7 @@ async function login({ email, password }) {
   const user = await findUserByEmail(normalizedEmail);
   if (!user) {
     const createdUser = await createEmailUser({
+      name: String(name || "").trim(),
       email: normalizedEmail,
       password,
       emailVerified: false,

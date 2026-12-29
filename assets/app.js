@@ -1,9 +1,11 @@
 ﻿const FIXED_SHIPPING = 49.9;
 const FULL_DISCOUNT_LABEL = "100% OFF";
 const GLOBAL_DISCOUNT_RATE = 0.85;
-const DISCOUNTED_PRODUCT_IDS = new Set([23, 24]);
+const DISCOUNTED_PRODUCT_IDS = new Set();
 const STORAGE_KEYS = {
     session: "ml_session",
+    localAccounts: "ml_local_accounts",
+    savedAddresses: "ml_saved_addresses",
     purchases: "ml_purchases",
     history: "ml_history",
     searchHistory: "ml_search_history",
@@ -249,115 +251,6 @@ const products = [
         description: "Kit com carabina CBC Jade 5.5, capa e chumbo para pratica esportiva."
     },
     {
-        id: 23,
-        category: "esportes-fitness",
-        title: "Copa do Mundo 2026 Album Brochura FIFA WORLD CUP 2026",
-        price: 24.9,
-        oldPrice: 166.0,
-        image: "https://m.media-amazon.com/images/I/71N-7EwcYwL._SY342_.jpg",
-        description: "Album brochura da Copa do Mundo FIFA World Cup 2026 para colecionar figurinhas do torneio."
-    },
-    {
-        id: 24,
-        slug: "copa-do-mundo-2026-album-capa-dura-kit-24-envelopes",
-        category: "esportes-fitness",
-        title: "Copa do Mundo 2026 Álbum de Figurinhas Capa Dura Ouro FIFA WORLD CUP 2026™ + 168 figurinhas",
-        price: 179.99,
-        oldPrice: 599.9,
-        image: "assets/album-copa-2026-capa-dura-oficial-2026.png",
-        gallery: [
-            "assets/album-copa-2026-capa-dura-oficial-2026.png",
-            "assets/album-copa-2026-capa-dura-kit-24.jpeg",
-            "assets/album-copa-2026-24-envelopes.jpeg"
-        ],
-        description: "Álbum de figurinhas capa dura ouro da Copa do Mundo 2026 com visual oficial FIFA World Cup 2026 e 168 figurinhas para começar a coleção.",
-        preSale: {
-            message: "Envio imediato para todo o Brasil.",
-            cta: "Compra protegida e postagem com rastreio."
-        },
-        detailBoost: {
-            urgency: "Devido à alta procura pelo álbum da Copa 2026, estamos com estoque reduzido.",
-            trustItems: [
-                "Compra 100% segura",
-                "Envio com código de rastreio",
-                "Pagamento protegido"
-            ],
-            socialRating: "⭐⭐⭐⭐⭐ (4.8/5)",
-            socialCustomers: "+1.237 clientes satisfeitos",
-            testimonials: [
-                {
-                    name: "Fernanda A.",
-                    text: "Chegou rápido e é original mesmo!",
-                    photo: "https://randomuser.me/api/portraits/women/12.jpg"
-                },
-                {
-                    name: "Carlos R.",
-                    text: "Vale muito a pena pelo preço",
-                    photo: "https://randomuser.me/api/portraits/men/14.jpg"
-                },
-                {
-                    name: "Priscila N.",
-                    text: "Meu filho amou",
-                    photo: "https://randomuser.me/api/portraits/women/22.jpg"
-                },
-                {
-                    name: "Eduardo L.",
-                    text: "Veio muito bem embalado e o álbum é lindo ao vivo.",
-                    photo: "https://randomuser.me/api/portraits/men/41.jpg"
-                },
-                {
-                    name: "Tatiane F.",
-                    text: "Acabamento excelente, superou minha expectativa.",
-                    photo: "https://randomuser.me/api/portraits/women/31.jpg"
-                },
-                {
-                    name: "Gustavo P.",
-                    text: "Postaram rápido e o código de rastreio funcionou certinho.",
-                    photo: "https://randomuser.me/api/portraits/men/52.jpg"
-                },
-                {
-                    name: "Aline C.",
-                    text: "Produto original e chegou antes do prazo aqui em casa.",
-                    photo: "https://randomuser.me/api/portraits/women/46.jpg"
-                },
-                {
-                    name: "Marcelo D.",
-                    text: "Comprei para colecionar e achei o custo-benefício ótimo.",
-                    photo: "https://randomuser.me/api/portraits/men/63.jpg"
-                }
-            ]
-        },
-        specs: {
-            main: [
-                ["Marca", "Album Copa do Mundo Panini"],
-                ["Nome", "ÁLBUM CAPA DURA DOURADA GOLD COM PACOTES"],
-                ["É kit", "Sim"],
-                ["Modelo", "Capa Dura DOURADA + 168 Figurinhas"],
-                ["Tipo de capa", "Capa Dura Dourada"],
-                ["Cor", "Colorido"],
-                ["Quantidade de pacotes de figurinhas", "24"]
-            ],
-            dimensions: [
-                ["Comprimento", "29,7 cm"],
-                ["Largura", "21 cm"]
-            ],
-            others: [
-                ["Quantidade total de figurinhas", "168"],
-                ["Ano", "2026"],
-                ["Tema", "Copa do Mundo FIFA 2026"],
-                ["Quantidade de páginas", "112"],
-                ["Quantidade de figurinhas para completar", "980"],
-                ["Com caixa de pacotes de figurinha", "Não"],
-                ["Quantidade de figurinhas por pacote", "7"],
-                ["Extras incluídos", "24 pacote de figurinhas"],
-                ["Idade mínima recomendada", "5 anos"],
-                ["Condição", "Novo"],
-                ["Idade recomendada", ""]
-            ]
-        },
-        priceOverride: 179.99
-    },
-    {
         id: 25,
         slug: "coifa-de-ilha-oster-inox-touch-control-90cm",
         category: "eletrodomesticos",
@@ -439,13 +332,11 @@ const products = [
 ];
 
 const homeHeroSlides = [
-    { image: "./assets/banner-home-new-1.png", alt: "Banner principal dia das mães" },
-    { image: "./assets/banner-home-new-2.png", alt: "Banner principal renove sua casa" },
-    { image: "./assets/banner-home-new-3.png", alt: "Banner principal casa e decoração" },
-    { image: "./assets/banner-home-new-4.png", alt: "Banner principal evolua sua experiência" },
-    { image: "./assets/banner-home-new-5.png", alt: "Banner principal melhores presentes" },
-    { image: "./assets/banner-home-new-6.png", alt: "Banner principal mimo perfeito para sua mãe" },
-    { image: "./assets/banner-home-new-7.png", alt: "Banner principal vinhos e presenteáveis" }
+    { image: "./assets/home-banner-carros.png", alt: "Seu próximo zero quilômetro está no Mercado Livre" },
+    { image: "./assets/home-banner-samsung.png", alt: "Oferta Samsung Galaxy S26" },
+    { image: "./assets/home-banner-casa.png", alt: "Férias em casa com eletrônicos e áudio" },
+    { image: "./assets/home-banner-ferias.png", alt: "Tudo para as suas férias" },
+    { image: "./assets/home-banner-brindes.png", alt: "Os melhores brindes estão chegando" }
 ];
 
 const electrodomesticosHeroSlides = [
@@ -1111,50 +1002,7 @@ const productDetailMap = {
             "Entrega em vendedores autorizados."
         ]
     },
-    23: {
-        brand: "FIFA World Cup",
-        breadcrumb: "Esportes e Fitness > Futebol > \u00c1lbuns e Colecion\u00e1veis",
-        sold: "+2 mil vendidos",
-        rating: 4.9,
-        reviews: 356,
-        shippingText: "Chegar\u00e1 r\u00e1pido com envio Full",
-        sellerName: "Loja oficial Panini",
-        sellerSubtitle: "Loja oficial Panini",
-        sellerSales: "+1 M",
-        sellerLogo: "assets/panini-logo.jpg",
-        sellerVerified: true,
-        optionText: "16 produtos novos a partir de R$ 166",
-        highlights: [
-            "Ano de publicação: 2026.",
-            "Com índice: Não.",
-            "Volume do livro: 1.",
-            "Capa do livro: Mole.",
-            "Gênero: Esportes e lazer.",
-            "Número de páginas: 112.",
-            "ISBN: 9786555165753."
-        ]
-    },
-    24: {
-        brand: "FIFA World Cup",
-        breadcrumb: "Esportes e Fitness > Futebol > \u00c1lbuns e Colecion\u00e1veis",
-        sold: "+1 mil vendidos",
-        rating: 4.8,
-        reviews: 1237,
-        shippingText: "Chegar\u00e1 r\u00e1pido com envio Full",
-        sellerName: "Loja oficial Panini",
-        sellerSubtitle: "Loja oficial Panini",
-        sellerSales: "+1 M",
-        sellerLogo: "assets/panini-logo.jpg",
-        sellerVerified: true,
-        optionText: "12 produtos novos a partir de R$ 179,99",
-        highlights: [
-            "\u00c1lbum de figurinhas capa dura ouro da Copa do Mundo FIFA 2026.",
-            "Envio imediato com postagem e c\u00f3digo de rastreio.",
-            "Visual oficial FIFA World Cup 2026.",
-            "Acompanha 168 figurinhas para iniciar a cole\u00e7\u00e3o.",
-            "Boa op\u00e7\u00e3o para f\u00e3s de futebol e colecionadores."
-        ]
-    }
+
 };
 
 window.appState = appState;
@@ -1260,26 +1108,12 @@ async function loadSavedAddresses(force = false) {
         return;
     }
 
-    if (!force && appState.addressesLoadedFor === email && appState.addresses.length) {
-        renderSavedAddresses();
-        return;
-    }
-
-    setTextFeedback("saved-addresses-feedback", "Carregando endereços...");
-    const result = await apiRequest("/api/account/addresses/list", { email });
-    if (result?.error) {
-        appState.addresses = [];
-        appState.addressesLoadedFor = "";
-        renderSavedAddresses();
-        setTextFeedback("saved-addresses-feedback", result.error, "error");
-        return;
-    }
-
-    appState.addresses = Array.isArray(result.addresses) ? result.addresses : [];
+    const addressBook = safeParse(STORAGE_KEYS.savedAddresses, {});
+    appState.addresses = Array.isArray(addressBook[email]) ? addressBook[email] : [];
     appState.addressesLoadedFor = email;
     renderSavedAddresses();
     renderHeaderLocation();
-    setTextFeedback("saved-addresses-feedback", appState.addresses.length ? `${appState.addresses.length} endereço(s) salvo(s).` : "Nenhum endereço salvo ainda.", "success");
+    setTextFeedback("saved-addresses-feedback", appState.addresses.length ? `${appState.addresses.length} endereço(s) salvo(s) neste navegador.` : "Nenhum endereço salvo ainda.", "success");
 }
 
 function resetSavedAddressForm() {
@@ -1320,13 +1154,14 @@ async function submitSavedAddressForm(event) {
     }
 
     setButtonLoading("saved-address-submit-btn", true, "Salvando...", "Salvar endereço");
-    const result = await apiRequest("/api/account/addresses/create", payload);
+    const addressBook = safeParse(STORAGE_KEYS.savedAddresses, {});
+    const saved = Array.isArray(addressBook[email]) ? addressBook[email] : [];
+    const address = { ...payload, id: `address-${Date.now()}`, isDefault: payload.isDefault || saved.length === 0 };
+    addressBook[email] = address.isDefault
+        ? [...saved.map((item) => ({ ...item, isDefault: false })), address]
+        : [...saved, address];
+    localStorage.setItem(STORAGE_KEYS.savedAddresses, JSON.stringify(addressBook));
     setButtonLoading("saved-address-submit-btn", false, "", "Salvar endereço");
-    if (result?.error) {
-        setTextFeedback("saved-address-form-feedback", result.error, "error");
-        return;
-    }
-
     resetSavedAddressForm();
     setTextFeedback("saved-address-form-feedback", "Endereço salvo com sucesso.", "success");
     await loadSavedAddresses(true);
@@ -1336,16 +1171,13 @@ async function deleteSavedAddress(addressId) {
     const email = getSessionEmail();
     if (!email || !addressId) return;
 
-    setTextFeedback("saved-addresses-feedback", "Excluindo endereço...");
-    const result = await apiRequest("/api/account/addresses/delete", { email, addressId });
-    if (result?.error) {
-        setTextFeedback("saved-addresses-feedback", result.error, "error");
-        return;
-    }
-
-    appState.addresses = appState.addresses.filter((address) => address.id !== addressId);
+    const addressBook = safeParse(STORAGE_KEYS.savedAddresses, {});
+    addressBook[email] = (Array.isArray(addressBook[email]) ? addressBook[email] : [])
+        .filter((address) => address.id !== addressId);
+    localStorage.setItem(STORAGE_KEYS.savedAddresses, JSON.stringify(addressBook));
+    appState.addresses = addressBook[email];
     renderSavedAddresses();
-    setTextFeedback("saved-addresses-feedback", "Endereço excluído.", "success");
+    setTextFeedback("saved-addresses-feedback", "Endereço excluído deste navegador.", "success");
 }
 
 function formatCurrency(value) {
@@ -1974,14 +1806,11 @@ function renderHomeShortcutCard(card) {
         : `<p class="text-[14px] text-[#666] leading-5 mt-3">${card.description}</p>`;
 
     return `
-        <div class="shortcut-card p-4 md:p-5 flex flex-col gap-3 hover:-translate-y-1 transition-transform">
-            <h3 class="text-[16px] font-semibold text-[#333]">${card.title}</h3>
+        <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
+            <h3 class="text-[9px] leading-3 font-semibold text-[#333]">${card.title}</h3>
             ${imageMarkup}
-            <div class="flex flex-col min-h-[128px]">
-                <p class="text-[14px] text-[#666] leading-5 line-clamp-3 min-h-[60px]">${card.copy}</p>
-                ${priceMarkup}
-                <button class="shortcut-cta rounded-md py-2 text-[13px] font-semibold mt-auto" onclick="${card.action}">${card.cta}</button>
-            </div>
+            <p class="text-[9px] text-[#333] leading-3 text-center">${card.copy}</p>
+            <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="${card.action}">${card.cta}</button>
         </div>
     `;
 }
@@ -1990,94 +1819,61 @@ function renderHomeShortcuts() {
     const container = document.getElementById("home-shortcuts-grid");
     if (!container) return;
 
-    const recentProduct = getProductById(appState.history[0]?.id);
-    const interestProduct = recentProduct
-        ? products.find((product) => product.id !== recentProduct.id && product.category === recentProduct.category) || products.find((product) => product.id !== recentProduct.id)
-        : products[0];
-    const cartProduct = getProductById(appState.cart[0]?.id);
-    const latestSearch = appState.searchHistory[0]?.query || "";
-    const searchProduct = latestSearch ? findProductsByQuery(latestSearch)[0] || null : null;
-    const checkoutProduct = getProductById(appState.cart[appState.cart.length - 1]?.id) || recentProduct;
-
     const cards = [
-        recentProduct
-            ? {
-                title: "Visto recentemente",
-                copy: recentProduct.title,
-                product: recentProduct,
-                cta: "Ver produto",
-                action: `openDetails(${recentProduct.id})`
-            }
-            : {
-                title: "Visto recentemente",
-                copy: "Quando voce navegar pelos produtos, eles vao aparecer aqui.",
-                icon: "history",
-                description: "Seu historico recente fica salvo nesta area.",
-                cta: "Explorar produtos",
-                action: "navigateToSection('offers')"
-            },
-        interestProduct
-            ? {
-                title: "Tambem te interessa",
-                copy: interestProduct.title,
-                product: interestProduct,
-                cta: "Ver oferta",
-                action: `openDetails(${interestProduct.id})`
-            }
-            : null,
-        cartProduct
-            ? {
-                title: "Compre seu carrinho",
-                copy: `${cartProduct.title}${appState.cart.length > 1 ? ` e mais ${appState.cart.length - 1} item(ns)` : ""}`,
-                product: cartProduct,
-                cta: "Ir para o carrinho",
-                action: "openCartPage()"
-            }
-            : {
-                title: "Compre seu carrinho",
-                copy: "Adicione produtos ao carrinho para continuar daqui com um clique.",
-                icon: "shopping-cart",
-                description: "Seu carrinho vazio aparece aqui quando voce escolher itens.",
-                cta: "Ver ofertas",
-                action: "navigateToSection('offers')"
-            },
-        searchProduct
-            ? {
-                title: "Sua busca",
-                copy: `Busca recente: "${latestSearch}"`,
-                product: searchProduct,
-                cta: "Repetir busca",
-                action: `applySearchQuery('${latestSearch.replace(/'/g, "\\'")}')`
-            }
-            : {
-                title: "Sua busca",
-                copy: "As pesquisas mais recentes aparecem aqui para voce retomar depois.",
-                icon: "search",
-                description: "Busque por um produto para alimentar esta recomendacao.",
-                cta: "Buscar produtos",
-                action: "document.getElementById('desktop-search-input')?.focus()"
-            },
-        checkoutProduct
-            ? {
-                title: "Conclua sua compra",
-                copy: appState.cart.length ? `Finalize agora ${checkoutProduct.title}` : `Continue vendo ${checkoutProduct.title}`,
-                product: checkoutProduct,
-                cta: appState.cart.length ? "Concluir compra" : "Ver produto",
-                action: appState.cart.length ? "startCheckoutFlow()" : `openDetails(${checkoutProduct.id})`
-            }
-            : null,
+        {
+            title: "Frete grátis",
+            copy: "Benefício por ser sua primeira compra.",
+            image: "assets/new-buyer.svg",
+            cta: "Mostrar produtos",
+            action: "navigateToSection('products')"
+        },
+        {
+            title: "Entre na sua conta",
+            copy: "Aproveite ofertas para comprar tudo que quiser.",
+            image: "assets/registration-da.svg",
+            cta: "Entrar na sua conta",
+            action: "openAuthPage('login')"
+        },
+        {
+            title: "Insira sua localização",
+            copy: "Confira os custos e prazos de entrega.",
+            image: "assets/location.svg",
+            cta: "Informar localização",
+            action: "openAddressManager()"
+        },
         {
             title: "Meios de pagamento",
-            copy: "Pague suas compras com rapidez e seguran?a.",
-            icon: "wallet",
-            description: "Pix, cartao e outras opcoes sempre disponiveis.",
+            copy: "Pague suas compras com rapidez e segurança.",
+            image: "assets/payment-methods.svg",
             cta: "Mostrar meios",
-            action: "navigateToSection('coupons')"
+            action: "navigateToSection('offers')"
+        },
+        {
+            title: "Menos de R$100",
+            copy: "Confira produtos com preços baixos.",
+            image: "assets/mlb-low-price-product.svg",
+            cta: "Mostrar produtos",
+            action: "navigateToSection('products')"
+        },
+        {
+            title: "Mais vendidos",
+            copy: "Explore os produtos que são tendência.",
+            image: "assets/top-sale.svg",
+            cta: "Ir para Mais vendidos",
+            action: "navigateToSection('products')"
         }
-    ].filter(Boolean);
+    ];
 
-    container.innerHTML = cards.map(renderHomeShortcutCard).join("");
-    lucide.createIcons();
+    container.innerHTML = cards.map((card) => `
+        <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
+            <h3 class="text-[9px] leading-3 font-semibold text-[#333]">${card.title}</h3>
+            <div class="flex items-center justify-center h-16">
+                <img src="${card.image}" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
+            </div>
+            <p class="text-[9px] text-[#333] leading-3 text-center">${card.copy}</p>
+            <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="${card.action}">${card.cta}</button>
+        </div>
+    `).join("");
 }
 
 function renderHeroCarousel() {
@@ -2088,7 +1884,7 @@ function renderHeroCarousel() {
 
     track.innerHTML = slides.map((slide) => `
         <div class="min-w-full h-full">
-            <img src="${slide.image}" class="w-full h-full object-cover" alt="${slide.alt}">
+            <img src="${slide.image}" class="w-full h-full object-cover object-top" alt="${slide.alt}">
         </div>
     `).join("");
 
@@ -2834,6 +2630,11 @@ function showPage(pageId, triggerEl = null, options = {}) {
         "cart-loading": document.getElementById("page-cart-loading")
     };
 
+    if (pageId === "home") {
+        document.getElementById("section-products")?.classList.add("hidden");
+        document.getElementById("section-contact")?.classList.add("hidden");
+    }
+
     const nextPage = pageMap[pageId];
     const currentPage = Object.values(pageMap).find((page) => page && !page.classList.contains("hidden"));
     const isRealPageChange = Boolean(nextPage && currentPage !== nextPage);
@@ -2933,6 +2734,7 @@ function navigateToSection(sectionId, triggerEl = null) {
     showPage("home", triggerEl);
     const target = document.getElementById(`section-${sectionId}`);
     if (!target) return;
+    target.classList.remove("hidden");
     window.setTimeout(() => {
         const top = target.getBoundingClientRect().top + window.scrollY - 110;
         window.scrollTo({ top, behavior: "smooth" });
@@ -4317,40 +4119,21 @@ function setRegisterVerificationState(isActive, email = "") {
 }
 
 async function resendRegisterCode() {
-    const payload = {
-        name: getFieldValue("auth-name"),
-        email: getFieldValue("auth-email").toLowerCase(),
-        password: getFieldValue("auth-password")
-    };
-    const confirmPassword = getFieldValue("auth-confirm-password");
-
-    if (!validateRegisterFields(payload, confirmPassword)) return;
-
-    setAuthFormBusy(true);
-    setAuthTopLoader(true);
-    setButtonLoading("auth-resend-code-btn", true, "Reenviando...", "Reenviar código");
-    const requestResult = await withMinimumDelay(() => apiRequest("/api/auth/register/send-code", payload));
-    setButtonLoading("auth-resend-code-btn", false, "", "Reenviar código");
-    setAuthFormBusy(false);
-    setAuthTopLoader(false);
-    if (requestResult?.error) return setAuthFeedback(requestResult.error, "error");
-
-    setRegisterVerificationState(true, payload.email);
-    setAuthFeedback(`Código reenviado para ${payload.email}.`, "success");
-    document.getElementById("auth-code")?.focus();
+    setAuthFeedback("O cadastro é local e não precisa de código por e-mail.", "neutral");
 }
 
 function setAuthMode(mode) {
     appState.authMode = mode;
     const isRegister = mode === "register";
-    document.getElementById("auth-title").innerText = isRegister ? "Crie sua conta para continuar comprando" : "Digite seu e-mail ou telefone para iniciar sessão";
+    document.getElementById("auth-title").innerText = isRegister ? "Crie sua conta para continuar comprando" : "Entre na sua conta";
     document.getElementById("auth-subtitle").innerText = isRegister
-        ? "Informe seus dados, receba um código por e-mail e finalize o cadastro com segurança."
-        : "Entre com seus dados para continuar a compra com segurança.";
+        ? "Cadastre-se neste navegador com seu nome, e-mail e senha."
+        : "Entre com seu e-mail e senha. Se ainda não tiver conta, criaremos uma com o nome identificado no e-mail.";
     document.getElementById("auth-name-wrap").classList.toggle("hidden", !isRegister);
     document.getElementById("auth-confirm-wrap").classList.toggle("hidden", !isRegister);
+    document.getElementById("auth-code-wrap").classList.add("hidden");
     resetRegisterVerificationState(true);
-    document.getElementById("auth-submit-btn").innerText = isRegister ? "Enviar código" : "Entrar";
+    document.getElementById("auth-submit-btn").innerText = isRegister ? "Criar conta" : "Entrar";
     document.getElementById("auth-switch-label").innerText = isRegister ? "Já tem uma conta?" : "Ainda não tem uma conta?";
     document.getElementById("auth-switch-btn").innerText = isRegister ? "Entre" : "Criar conta";
     setAuthFeedback("");
@@ -4433,26 +4216,98 @@ function normalizeUser(user) {
     };
 }
 
-async function apiRequest(path, payload) {
-    try {
-        const response = await fetch(path, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        });
-        const data = await response.json();
-        if (!response.ok) {
-            return {
-                error: data.error || "Falha na requisicao"
-            };
-        }
-        return data;
-    } catch (error) {
-        console.warn(`Requisicao local falhou em ${path}:`, error.message);
-        return {
-            error: "Erro de conexão com o servidor."
-        };
+function getNameFromEmail(email) {
+    const namePart = String(email || "").trim().toLowerCase().split("@")[0].split("+")[0];
+    const words = namePart.replace(/[._-]+/g, " ").replace(/\d+/g, " ").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return "Cliente";
+    return words.map((word) => word.charAt(0).toLocaleUpperCase("pt-BR") + word.slice(1)).join(" ");
+}
+
+async function hashLocalPassword(password) {
+    if (!window.crypto?.subtle) throw new Error("Este navegador não permite criar contas locais. Abra o site em localhost.");
+    const bytes = new TextEncoder().encode(String(password));
+    const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function readLocalAccounts() {
+    return safeParse(STORAGE_KEYS.localAccounts, {});
+}
+
+function writeLocalAccounts(accounts) {
+    localStorage.setItem(STORAGE_KEYS.localAccounts, JSON.stringify(accounts));
+}
+
+function toLocalUser(account) {
+    return normalizeUser({
+        id: account.id,
+        name: account.name,
+        email: account.email,
+        provider: account.provider || "local",
+        avatar: account.avatar || "",
+        emailVerified: false,
+        createdAt: account.createdAt
+    });
+}
+
+async function signInLocally({ email, password, name = "", provider = "local", avatar = "" }) {
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+        throw new Error("Digite um e-mail válido.");
     }
+    if (!password) throw new Error("Digite sua senha.");
+
+    const storedAccounts = readLocalAccounts();
+    const accounts = storedAccounts && typeof storedAccounts === "object" && !Array.isArray(storedAccounts) ? storedAccounts : {};
+    let account = accounts[normalizedEmail];
+    let autoCreated = false;
+
+    if (account) {
+        const passwordHash = await hashLocalPassword(password);
+        if (!account.passwordHash || account.passwordHash !== passwordHash) {
+            throw new Error("Senha incorreta para este e-mail.");
+        }
+    } else {
+        if (String(password).length < 6) throw new Error("Para criar sua conta, use uma senha com pelo menos 6 caracteres.");
+        const passwordHash = await hashLocalPassword(password);
+        account = {
+            id: `local-${window.crypto.randomUUID()}`,
+            name: String(name || "").trim() || getNameFromEmail(normalizedEmail),
+            email: normalizedEmail,
+            passwordHash,
+            provider,
+            avatar,
+            createdAt: new Date().toISOString()
+        };
+        accounts[normalizedEmail] = account;
+        writeLocalAccounts(accounts);
+        autoCreated = true;
+    }
+
+    return { user: toLocalUser(account), autoCreated };
+}
+
+async function registerLocally({ name, email, password }) {
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+        throw new Error("Digite um e-mail válido.");
+    }
+    const storedAccounts = readLocalAccounts();
+    const accounts = storedAccounts && typeof storedAccounts === "object" && !Array.isArray(storedAccounts) ? storedAccounts : {};
+    if (accounts[normalizedEmail]) throw new Error("Este e-mail já tem uma conta neste navegador. Entre com ele.");
+
+    const account = {
+        id: `local-${window.crypto.randomUUID()}`,
+        name: String(name || "").trim() || getNameFromEmail(normalizedEmail),
+        email: normalizedEmail,
+        passwordHash: await hashLocalPassword(password),
+        provider: "local",
+        avatar: "",
+        createdAt: new Date().toISOString()
+    };
+    accounts[normalizedEmail] = account;
+    writeLocalAccounts(accounts);
+    return toLocalUser(account);
 }
 
 function syncSession(user) {
@@ -4560,54 +4415,25 @@ async function registerUser() {
         password: getFieldValue("auth-password")
     };
     const confirmPassword = getFieldValue("auth-confirm-password");
-    const verificationCode = getFieldValue("auth-code").replace(/\D/g, "");
-
     if (!validateRegisterFields(payload, confirmPassword)) return;
-
-    const verificationRequested = appState.authRegistration.verificationRequested
-        && appState.authRegistration.email === payload.email;
-
-    if (!verificationRequested) {
-        setAuthFormBusy(true);
-        setAuthTopLoader(true);
-        setButtonLoading("auth-submit-btn", true, "Enviando código...", "Enviar código");
-        const requestResult = await withMinimumDelay(() => apiRequest("/api/auth/register/send-code", payload));
-        setButtonLoading("auth-submit-btn", false, "", "Enviar código");
-        setAuthFormBusy(false);
-        setAuthTopLoader(false);
-        if (requestResult?.error) return setAuthFeedback(requestResult.error, "error");
-
-        setRegisterVerificationState(true, payload.email);
-        document.getElementById("auth-submit-btn").innerText = "Criar conta";
-        setAuthFeedback(`Código enviado para ${payload.email}. Digite os 6 números para concluir o cadastro.`, "success");
-        document.getElementById("auth-code")?.focus();
-        return;
-    }
-
-    if (verificationCode.length !== 6) {
-        return setAuthFeedback("Digite o código de 6 dígitos enviado para o seu e-mail.", "error");
-    }
-
     setAuthFormBusy(true);
     setAuthTopLoader(true);
-    setButtonLoading("auth-submit-btn", true, "Validando código...", "Criar conta");
-    const serverResult = await withMinimumDelay(() => apiRequest("/api/auth/register/verify", {
-        ...payload,
-        code: verificationCode
-    }));
-    setButtonLoading("auth-submit-btn", false, "", "Criar conta");
-    setAuthFormBusy(false);
-    setAuthTopLoader(false);
-    if (serverResult?.error) return setAuthFeedback(serverResult.error, "error");
-
-    const user = normalizeUser(serverResult.user);
-    syncSession(user);
-    persistState();
-    setAuthFeedback("Conta criada com sucesso.", "success");
-    animateAuthCardSuccess();
-    resetRegisterVerificationState(true);
-    renderPurchaseHistory();
-    continuePendingCheckoutAfterAuth();
+    setButtonLoading("auth-submit-btn", true, "Criando conta...", "Criar conta");
+    try {
+        const user = await withMinimumDelay(() => registerLocally(payload));
+        syncSession(user);
+        setAuthFeedback("Conta criada neste navegador.", "success");
+        animateAuthCardSuccess();
+        resetRegisterVerificationState(true);
+        renderPurchaseHistory();
+        continuePendingCheckoutAfterAuth();
+    } catch (error) {
+        setAuthFeedback(error.message || "Não foi possível criar a conta.", "error");
+    } finally {
+        setButtonLoading("auth-submit-btn", false, "", "Criar conta");
+        setAuthFormBusy(false);
+        setAuthTopLoader(false);
+    }
 }
 
 async function loginUser() {
@@ -4618,19 +4444,22 @@ async function loginUser() {
     setAuthFormBusy(true);
     setAuthTopLoader(true);
     setButtonLoading("auth-submit-btn", true, "Entrando...", "Entrar");
-    const serverResult = await withMinimumDelay(() => apiRequest("/api/auth/login", { email, password }));
-    setButtonLoading("auth-submit-btn", false, "", "Entrar");
-    setAuthFormBusy(false);
-    setAuthTopLoader(false);
-    if (serverResult?.error) return setAuthFeedback(serverResult.error, "error");
-
-    const user = normalizeUser(serverResult.user);
-    syncSession(user);
-    persistState();
-    setAuthFeedback(serverResult.autoCreated ? "Conta criada automaticamente e login realizado com sucesso." : "Login realizado com sucesso.", "success");
-    animateAuthCardSuccess();
-    renderPurchaseHistory();
-    continuePendingCheckoutAfterAuth();
+    try {
+        const result = await withMinimumDelay(() => signInLocally({ email, password }));
+        syncSession(result.user);
+        setAuthFeedback(result.autoCreated
+            ? `Conta criada para ${result.user.name}.`
+            : `Olá, ${result.user.name}! Login realizado.`, "success");
+        animateAuthCardSuccess();
+        renderPurchaseHistory();
+        continuePendingCheckoutAfterAuth();
+    } catch (error) {
+        setAuthFeedback(error.message || "Não foi possível entrar.", "error");
+    } finally {
+        setButtonLoading("auth-submit-btn", false, "", "Entrar");
+        setAuthFormBusy(false);
+        setAuthTopLoader(false);
+    }
 }
 
 async function registerUserGoogleOnlyLegacyTwo() {
@@ -4657,43 +4486,42 @@ function decodeJwtPayload(token) {
     }
 }
 
+function signInWithGoogleLocally(profile) {
+    const email = String(profile.email || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("A conta Google não retornou um e-mail válido.");
+    const accounts = readLocalAccounts();
+    const account = accounts[email] || {
+        id: `local-${window.crypto.randomUUID()}`,
+        email,
+        name: String(profile.name || "").trim() || getNameFromEmail(email),
+        passwordHash: "",
+        provider: "google",
+        avatar: "",
+        createdAt: new Date().toISOString()
+    };
+    account.name = account.name || String(profile.name || "").trim() || getNameFromEmail(email);
+    account.provider = "google";
+    account.avatar = profile.picture || account.avatar || "";
+    accounts[email] = account;
+    writeLocalAccounts(accounts);
+    return toLocalUser(account);
+}
+
 async function completeGoogleLogin(profile, isDemo = false) {
-    if (isDemo) {
-        setAuthTopLoader(true);
+    setAuthTopLoader(true);
+    try {
         await withMinimumDelay(() => Promise.resolve());
-        const user = normalizeUser({
-            name: profile.name || "Usuário Google",
-            email: profile.email || "google.demo@mercadolivre.local",
-            provider: "google-demo",
-            avatar: profile.picture || ""
-        });
+        const user = signInWithGoogleLocally(profile);
         syncSession(user);
-        persistState();
-        setAuthFeedback("Login com Google em modo de demonstração ativado.", "success");
+        setAuthFeedback(isDemo ? `Conta local criada para ${user.name}.` : `Olá, ${user.name}! Login com Google realizado.`, "success");
         animateAuthCardSuccess();
         renderPurchaseHistory();
-        setAuthTopLoader(false);
         continuePendingCheckoutAfterAuth();
-        return;
+    } catch (error) {
+        setAuthFeedback(error.message || "Não foi possível entrar com o Google.", "error");
+    } finally {
+        setAuthTopLoader(false);
     }
-
-    setAuthTopLoader(true);
-    const serverResult = await withMinimumDelay(() => apiRequest("/api/auth/google", {
-            name: profile.name || "Usuário Google",
-        email: profile.email,
-        avatar: profile.picture || ""
-    }));
-    setAuthTopLoader(false);
-
-    if (serverResult?.error) return setAuthFeedback(serverResult.error, "error");
-
-    const user = normalizeUser(serverResult.user);
-    syncSession(user);
-    persistState();
-    setAuthFeedback("Login com Google realizado com sucesso.", "success");
-    animateAuthCardSuccess();
-    renderPurchaseHistory();
-    continuePendingCheckoutAfterAuth();
 }
 
 function handleGoogleCredentialResponse(response) {
@@ -5102,26 +4930,12 @@ async function loadSavedAddresses(force = false) {
         return;
     }
 
-    if (!force && appState.addressesLoadedFor === email && appState.addresses.length) {
-        renderSavedAddresses();
-        return;
-    }
-
-    setTextFeedback("address-book-feedback", "Carregando endereços...");
-    const result = await apiRequest("/api/account/addresses/list", { email });
-    if (result?.error) {
-        appState.addresses = [];
-        appState.addressesLoadedFor = "";
-        renderSavedAddresses();
-        setTextFeedback("address-book-feedback", result.error, "error");
-        return;
-    }
-
-    appState.addresses = Array.isArray(result.addresses) ? result.addresses : [];
+    const addressBook = safeParse(STORAGE_KEYS.savedAddresses, {});
+    appState.addresses = Array.isArray(addressBook[email]) ? addressBook[email] : [];
     appState.addressesLoadedFor = email;
     renderSavedAddresses();
     renderHeaderLocation();
-    setTextFeedback("address-book-feedback", appState.addresses.length ? `${appState.addresses.length} endereço(s) salvo(s).` : "Nenhum endereço salvo ainda.", "success");
+    setTextFeedback("address-book-feedback", appState.addresses.length ? `${appState.addresses.length} endereço(s) salvo(s) neste navegador.` : "Nenhum endereço salvo ainda.", "success");
 }
 
 function resetSavedAddressForm() {
@@ -5162,13 +4976,20 @@ async function submitSavedAddressForm(event) {
     }
 
     setButtonLoading("address-book-submit-btn", true, "Salvando...", "Salvar endereço");
-    const result = await apiRequest("/api/account/addresses/create", payload);
+    const addressBook = safeParse(STORAGE_KEYS.savedAddresses, {});
+    const saved = Array.isArray(addressBook[email]) ? addressBook[email] : [];
+    const address = {
+        ...payload,
+        id: `address-${Date.now()}`,
+        isDefault: payload.isDefault || saved.length === 0
+    };
+    addressBook[email] = address.isDefault
+        ? [...saved.map((item) => ({ ...item, isDefault: false })), address]
+        : [...saved, address];
+    localStorage.setItem(STORAGE_KEYS.savedAddresses, JSON.stringify(addressBook));
     setButtonLoading("address-book-submit-btn", false, "", "Salvar endereço");
-    if (result?.error) {
-        setTextFeedback("address-book-form-feedback", result.error, "error");
-        return;
-    }
-
+    setTextFeedback("address-book-form-feedback", "Endereço salvo neste navegador.", "success");
+    resetSavedAddressForm();
     closeAddressManager();
     await loadSavedAddresses(true);
 }
@@ -5177,16 +4998,13 @@ async function deleteSavedAddress(addressId) {
     const email = getSessionEmail();
     if (!email || !addressId) return;
 
-    setTextFeedback("address-book-feedback", "Excluindo endereço...");
-    const result = await apiRequest("/api/account/addresses/delete", { email, addressId });
-    if (result?.error) {
-        setTextFeedback("address-book-feedback", result.error, "error");
-        return;
-    }
-
-    appState.addresses = appState.addresses.filter((address) => address.id !== addressId);
+    const addressBook = safeParse(STORAGE_KEYS.savedAddresses, {});
+    addressBook[email] = (Array.isArray(addressBook[email]) ? addressBook[email] : [])
+        .filter((address) => address.id !== addressId);
+    localStorage.setItem(STORAGE_KEYS.savedAddresses, JSON.stringify(addressBook));
+    appState.addresses = addressBook[email];
     renderSavedAddresses();
-    setTextFeedback("address-book-feedback", "Endereço excluído.", "success");
+    setTextFeedback("address-book-feedback", "Endereço excluído deste navegador.", "success");
 }
 
 function init() {

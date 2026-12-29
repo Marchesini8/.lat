@@ -1131,9 +1131,9 @@
         }
         .shortcut-card {
             background: rgba(255,255,255,0.96);
-            border-radius: 18px;
-            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-            border: 1px solid rgba(255,255,255,0.9);
+            border-radius: 6px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e5e7eb;
         }
         .shortcut-cta {
             background: #e8f0ff;
@@ -1380,18 +1380,17 @@
             display: none;
         }
         .hero-stage {
-            background: white;
+            background: #ededed;
         }
         .hero-frame {
             margin: 0 auto;
-            width: min(100%, 1520px);
-            padding-left: 64px;
-            padding-right: 64px;
+            width: min(100%, 1280px);
+            padding: 0;
         }
         .meli-plus-shell {
-            background: linear-gradient(180deg, #ffffff 0%, #fcfcff 100%);
-            border: 1px solid rgba(226, 232, 240, 0.95);
-            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.07);
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
         }
         .meli-plus-track {
             display: flex;
@@ -1526,7 +1525,7 @@
                 url("assets/mercado-play-bg.png");
             background-size: cover;
             background-position: center;
-            box-shadow: 0 28px 60px rgba(15, 23, 42, 0.24);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
         }
         .electro-shortcut-track {
             display: flex;
@@ -2241,7 +2240,7 @@
                                 <button class="categories-item" onclick="navigateToSection('categories')">Imoveis</button>
                                 <button class="categories-item" onclick="navigateToSection('categories')">Internacional</button>
                                 <button class="categories-item" onclick="navigateToSection('categories')">Produtos Sustentaveis</button>
-                                <button class="categories-item" onclick="navigateToSection('offers')">Mais vendidos</button>
+                                <button class="categories-item" onclick="navigateToSection('products')">Mais vendidos</button>
                                 <button class="categories-item" onclick="navigateToSection('sell')">Lojas oficiais</button>
                                 <button class="categories-item" onclick="navigateToSection('categories')">Ver mais categorias</button>
                             </div>
@@ -2409,7 +2408,7 @@
                     <i data-lucide="heart"></i>
                     <span>Favoritos</span>
                 </button>
-                <button class="mobile-menu-link" onclick="navigateToSection('offers'); closeMobileMenu();">
+                <button class="mobile-menu-link" onclick="navigateToSection('products'); closeMobileMenu();">
                     <i data-lucide="badge-percent"></i>
                     <span>Ofertas</span>
                 </button>
@@ -2468,19 +2467,19 @@
     <!-- PAGINA HOME -->
     <div id="page-home" class="page-transition">
         <main class="pb-20">
-            <div class="hero-stage py-2 md:py-3">
+            <div class="hero-stage py-0">
                 <div class="hero-frame">
-                    <div id="hero-carousel" class="relative h-[220px] md:h-[420px] overflow-hidden">
+                    <div id="hero-carousel" class="relative h-[220px] md:h-[320px] overflow-hidden">
                         <div id="hero-carousel-track" class="hero-carousel-track flex h-full"></div>
 
-                        <button onclick="moveHeroSlide(-1)" class="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-[#3483fa] items-center justify-center shadow-lg hover:scale-105 transition-all">
+                        <button onclick="moveHeroSlide(-1)" class="hidden absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-[#3483fa] items-center justify-center shadow-lg hover:scale-105 transition-all">
                             <i data-lucide="chevron-left" class="w-6 h-6"></i>
                         </button>
-                        <button onclick="moveHeroSlide(1)" class="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-[#3483fa] items-center justify-center shadow-lg hover:scale-105 transition-all">
+                        <button onclick="moveHeroSlide(1)" class="hidden absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-[#3483fa] items-center justify-center shadow-lg hover:scale-105 transition-all">
                             <i data-lucide="chevron-right" class="w-6 h-6"></i>
                         </button>
 
-                        <div id="hero-carousel-dots" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2"></div>
+                        <div id="hero-carousel-dots" class="absolute bottom-24 left-1/2 -translate-x-1/2 flex items-center gap-2"></div>
                     </div>
                 </div>
             </div>
@@ -2500,55 +2499,55 @@
                 <div id="mobile-products-list" class="mobile-products-track"></div>
             </section>
 
-            <div id="home-shortcuts" class="max-w-7xl mx-auto px-4 -mt-6 md:-mt-10 relative z-10">
-                <div id="home-shortcuts-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
-                    <div class="shortcut-card p-4 md:p-5 flex flex-col gap-3 hover:-translate-y-1 transition-transform">
-                        <h3 class="text-[16px] font-semibold text-[#333]">Frete grátis</h3>
-                        <div class="flex items-center justify-center h-24">
-                            <i data-lucide="package-open" class="w-16 h-16 text-[#333]"></i>
+            <div id="home-shortcuts" class="max-w-7xl mx-auto px-4 -mt-[82px] relative z-10">
+                <div id="home-shortcuts-grid" class="max-w-[790px] mx-auto grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">
+                    <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
+                        <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Frete grátis</h3>
+                        <div class="flex items-center justify-center h-16">
+                            <img src="assets/new-buyer.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
                         </div>
-                        <p class="text-[14px] text-[#666] leading-5">Benef?cio por ser sua primeira compra.</p>
-                        <button class="shortcut-cta rounded-md py-2 text-[13px] font-semibold" onclick="navigateToSection('offers')">Mostrar produtos</button>
+                        <p class="text-[9px] text-[#333] leading-3 text-center">Benefício por ser sua primeira compra.</p>
+                        <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="navigateToSection('products')">Mostrar produtos</button>
                     </div>
-                    <div class="shortcut-card p-4 md:p-5 flex flex-col gap-3 hover:-translate-y-1 transition-transform">
-                        <h3 class="text-[16px] font-semibold text-[#333]">Entre na sua conta</h3>
-                        <div class="flex items-center justify-center h-24">
-                            <i data-lucide="id-card" class="w-16 h-16 text-[#333]"></i>
+                    <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
+                        <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Entre na sua conta</h3>
+                        <div class="flex items-center justify-center h-16">
+                            <img src="assets/registration-da.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
                         </div>
-                        <p class="text-[14px] text-[#666] leading-5">Aproveite ofertas para comprar tudo que quiser.</p>
-                        <button class="shortcut-cta rounded-md py-2 text-[13px] font-semibold" onclick="openAuthPage('login')">Entrar na sua conta</button>
+                        <p class="text-[9px] text-[#333] leading-3 text-center">Aproveite ofertas para comprar tudo que quiser.</p>
+                        <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="openAuthPage('login')">Entrar na sua conta</button>
                     </div>
-                    <div class="shortcut-card p-4 md:p-5 flex flex-col gap-3 hover:-translate-y-1 transition-transform">
-                        <h3 class="text-[16px] font-semibold text-[#333]">Meios de pagamento</h3>
-                        <div class="flex items-center justify-center h-24">
-                            <i data-lucide="wallet" class="w-16 h-16 text-[#333]"></i>
+                    <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
+                        <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Insira sua localização</h3>
+                        <div class="flex items-center justify-center h-16">
+                            <img src="assets/location.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
                         </div>
-                        <p class="text-[14px] text-[#666] leading-5">Pague suas compras com rapidez e segurança.</p>
-                        <button class="shortcut-cta rounded-md py-2 text-[13px] font-semibold" onclick="navigateToSection('coupons')">Mostrar meios</button>
+                        <p class="text-[9px] text-[#333] leading-3 text-center">Confira os custos e prazos de entrega.</p>
+                        <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="openAddressManager()">Informar localização</button>
                     </div>
-                    <div class="shortcut-card p-4 md:p-5 flex flex-col gap-3 hover:-translate-y-1 transition-transform">
-                        <h3 class="text-[16px] font-semibold text-[#333]">Menos de R$100</h3>
-                        <div class="flex items-center justify-center h-24">
-                            <i data-lucide="banknote" class="w-16 h-16 text-[#333]"></i>
+                    <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
+                        <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Meios de pagamento</h3>
+                        <div class="flex items-center justify-center h-16">
+                            <img src="assets/payment-methods.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
                         </div>
-                        <p class="text-[14px] text-[#666] leading-5">Confira produtos com preços baixos.</p>
-                        <button class="shortcut-cta rounded-md py-2 text-[13px] font-semibold" onclick="navigateToSection('offers')">Mostrar produtos</button>
+                        <p class="text-[9px] text-[#333] leading-3 text-center">Pague suas compras com rapidez e segurança.</p>
+                        <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="navigateToSection('offers')">Mostrar meios</button>
                     </div>
-                    <div class="shortcut-card p-4 md:p-5 flex flex-col gap-3 hover:-translate-y-1 transition-transform">
-                        <h3 class="text-[16px] font-semibold text-[#333]">Mais vendidos</h3>
-                        <div class="flex items-center justify-center h-24">
-                            <i data-lucide="shopping-bag" class="w-16 h-16 text-[#333]"></i>
+                    <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
+                        <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Menos de R$100</h3>
+                        <div class="flex items-center justify-center h-16">
+                            <img src="assets/mlb-low-price-product.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
                         </div>
-                        <p class="text-[14px] text-[#666] leading-5">Explore os produtos que são tendência.</p>
-                        <button class="shortcut-cta rounded-md py-2 text-[13px] font-semibold" onclick="navigateToSection('categories')">Ir para Mais vendidos</button>
+                        <p class="text-[9px] text-[#333] leading-3 text-center">Confira produtos com preços baixos.</p>
+                        <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="navigateToSection('products')">Mostrar produtos</button>
                     </div>
-                    <div class="shortcut-card p-4 md:p-5 flex flex-col gap-3 hover:-translate-y-1 transition-transform">
-                        <h3 class="text-[16px] font-semibold text-[#333]">Compra garantida</h3>
-                        <div class="flex items-center justify-center h-24">
-                            <i data-lucide="shield-check" class="w-16 h-16 text-[#333]"></i>
+                    <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
+                        <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Mais vendidos</h3>
+                        <div class="flex items-center justify-center h-16">
+                            <img src="assets/top-sale.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
                         </div>
-                        <p class="text-[14px] text-[#666] leading-5">Você pode devolver sua compra grátis.</p>
-                        <button class="shortcut-cta rounded-md py-2 text-[13px] font-semibold" onclick="navigateToSection('contact')">Como funciona</button>
+                        <p class="text-[9px] text-[#333] leading-3 text-center">Explore os produtos que são tendência.</p>
+                        <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="navigateToSection('products')">Ir para Mais vendidos</button>
                     </div>
                 </div>
             </div>
@@ -2576,30 +2575,6 @@
                 </div>
             </section>
 
-            <div class="desktop-offers-shell max-w-7xl mx-auto px-4 mt-16">
-                <div class="offer-shell desktop-offers-shell rounded-[2rem] p-4 md:p-6">
-                    <div class="grid lg:grid-cols-[320px_1fr] gap-5">
-                        <div id="featured-offer" class="offer-card rounded-[1.5rem] bg-white p-4 md:p-5"></div>
-                        <div class="offer-card rounded-[1.5rem] bg-white p-4 md:p-5">
-                            <div class="flex items-center justify-between mb-5">
-                                <div class="flex items-center gap-3">
-                                    <h2 class="text-xl font-bold text-gray-900">Ofertas</h2>
-                                    <button class="text-sm text-blue-600 font-semibold hover:underline" onclick="navigateToSection('offers')">Mostrar todas as ofertas</button>
-                                </div>
-                                <div class="hidden md:flex items-center gap-1 text-gray-300">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                                </div>
-                            </div>
-                            <div id="products-list" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-0"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <section id="section-categories" class="max-w-7xl mx-auto px-4 mt-8">
                 <div class="info-card rounded-[2rem] p-6 md:p-8">
                     <div class="flex items-center justify-between gap-4 mb-6">
@@ -2618,8 +2593,8 @@
                 </div>
             </section>
 
-            <section id="section-offers" class="hidden md:block max-w-7xl mx-auto px-4 mt-8">
-                <div class="meli-plus-shell rounded-[2rem] overflow-hidden">
+            <section id="section-offers" class="hidden md:block max-w-[790px] mx-auto px-4 mt-8">
+                <div class="meli-plus-shell rounded-lg overflow-hidden">
                     <div class="meli-plus-mobile-header flex-col gap-3 px-4 py-4">
                         <img src="assets/pill-meliplus.png" alt="meli+" class="h-8 w-fit object-contain">
                         <p class="text-[20px] leading-[1.05] font-black text-gray-900">Viva toda a experiência Mercado Livre</p>
@@ -2646,35 +2621,35 @@
                     </div>
                     <div class="meli-plus-mobile-cta px-4 pt-4 pb-4">
                         <button class="w-full bg-blue-600 text-white px-5 py-3 rounded-xl text-[14px] font-bold hover:bg-blue-700 transition-colors" onclick="openAuthPage('register')">
-                            Assinar a partir de R$ 9,90
+                            Assinar a partir de R$ 12,90
                         </button>
                     </div>
-                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-5 md:px-8 py-4 border-b border-gray-100">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-5 md:px-8 py-2 bg-[#e6005c] text-white">
                         <div class="flex items-center gap-4">
-                            <img src="assets/pill-meliplus.png" alt="meli+" class="h-8 w-auto object-contain">
-                            <p class="text-lg md:text-xl font-black text-gray-900">Viva toda a experiencia Mercado Livre</p>
+                            <span class="text-xl font-black tracking-tight">meli+</span>
+                            <p class="text-sm font-black uppercase">Benefícios que se pagam sozinhos</p>
                         </div>
-                        <button class="meli-plus-desktop-cta bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors" onclick="openAuthPage('register')">
-                            Assinar a partir de R$ 9,90
+                        <button class="meli-plus-desktop-cta bg-white text-[#3483fa] px-4 py-2 rounded-md text-xs font-semibold hover:bg-gray-100 transition-colors" onclick="openAuthPage('register')">
+                            Assinar a partir de R$ 12,90
                         </button>
                     </div>
 
-                    <div class="meli-plus-desktop-grid grid md:grid-cols-4 gap-4 md:gap-0 px-5 md:px-8 py-6">
+                    <div class="meli-plus-desktop-grid grid md:grid-cols-4 gap-4 md:gap-0 px-5 md:px-8 py-3">
                         <div class="meli-plus-item text-center px-4 md:border-r md:border-[#ece3fb]">
-                            <img src="assets/meli-envios.png" alt="Frete grátis" class="h-28 mx-auto object-contain">
-                            <p class="font-bold text-gray-900 mt-4 text-sm leading-5">Frete grátis rápido em produtos a partir de R$ 19</p>
+                            <img src="assets/meli-envios.png" alt="Frete grátis" class="h-20 mx-auto object-contain">
+                            <p class="font-semibold text-gray-900 mt-2 text-[11px] leading-4">Frete grátis rápido em produtos a partir de R$ 19</p>
                         </div>
                         <div class="meli-plus-item text-center px-4 md:border-r md:border-[#ece3fb]">
-                            <img src="assets/meli-streaming.png" alt="Streaming" class="h-28 mx-auto object-contain">
-                            <p class="font-bold text-gray-900 mt-4 text-sm leading-5">As melhores plataformas de entretenimento</p>
+                            <img src="assets/meli-streaming.png" alt="Streaming" class="h-20 mx-auto object-contain">
+                            <p class="font-semibold text-gray-900 mt-2 text-[11px] leading-4">As melhores plataformas de entretenimento</p>
                         </div>
                         <div class="meli-plus-item text-center px-4 md:border-r md:border-[#ece3fb]">
-                            <img src="assets/meli-cashback.png" alt="Cashback" class="h-28 mx-auto object-contain">
-                            <p class="font-bold text-gray-900 mt-4 text-sm leading-5">Até 5% de cashback nas suas compras e pagamentos</p>
+                            <img src="assets/meli-cashback.png" alt="Cashback" class="h-20 mx-auto object-contain">
+                            <p class="font-semibold text-gray-900 mt-2 text-[11px] leading-4">Até 5% de cashback nas suas compras e pagamentos</p>
                         </div>
                         <div class="meli-plus-item text-center px-4">
-                            <img src="assets/meli-rendimento.png" alt="Rendimento" class="h-28 mx-auto object-contain">
-                            <p class="font-bold text-gray-900 mt-4 text-sm leading-5">Rendimento de 120% do CDI em Cofrinhos</p>
+                            <img src="assets/meli-rendimento.png" alt="Rendimento" class="h-20 mx-auto object-contain">
+                            <p class="font-semibold text-gray-900 mt-2 text-[11px] leading-4">Rendimento de 120% do CDI em Cofrinhos</p>
                         </div>
                     </div>
                 </div>
@@ -2713,8 +2688,8 @@
                 </div>
             </section>
 
-            <section id="section-play" class="max-w-7xl mx-auto px-4 mt-8">
-                <div class="play-shell rounded-[2rem] overflow-hidden relative">
+            <section id="section-play" class="max-w-[790px] mx-auto px-4 mt-8">
+                <div class="play-shell rounded-lg overflow-hidden relative">
                     <div class="relative grid lg:grid-cols-[0.95fr_1.05fr] gap-6 p-6 md:p-8 items-center">
                         <div class="max-w-md">
                             <img src="assets/mercado-livre-play-cover.png" alt="Mercado Play" class="h-10 w-auto object-contain mb-6">
@@ -2741,6 +2716,32 @@
                 </div>
             </section>
 
+            <div id="section-products" class="hidden desktop-offers-shell max-w-[790px] mx-auto px-4 mt-8">
+                <div class="offer-shell desktop-offers-shell rounded-[2rem] p-4 md:p-6">
+                    <div class="grid lg:grid-cols-[320px_1fr] gap-5">
+                        <div id="featured-offer" class="offer-card rounded-[1.5rem] bg-white p-4 md:p-5"></div>
+                        <div class="offer-card rounded-[1.5rem] bg-white p-4 md:p-5">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-3">
+                                    <h2 class="text-xl font-bold text-gray-900">Ofertas</h2>
+                                    <button class="text-sm text-blue-600 font-semibold hover:underline" onclick="navigateToSection('products')">Mostrar todas as ofertas</button>
+                                </div>
+                                <div class="hidden md:flex items-center gap-1 text-gray-300">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                </div>
+                            </div>
+                            <div id="products-list" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-0"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
             <section id="section-sell" class="max-w-7xl mx-auto px-4 mt-8">
                 <div class="info-card rounded-[2rem] p-6 md:p-8">
                     <p class="text-sm uppercase tracking-[0.3em] text-gray-400 font-bold">Vender</p>
@@ -2749,7 +2750,7 @@
                 </div>
             </section>
 
-            <section id="section-contact" class="max-w-7xl mx-auto px-4 mt-8 pb-10">
+            <section id="section-contact" class="hidden max-w-7xl mx-auto px-4 mt-8 pb-10">
                 <div class="info-card rounded-[2rem] p-6 md:p-8">
                     <p class="text-sm uppercase tracking-[0.3em] text-gray-400 font-bold">Contato</p>
                     <div class="grid md:grid-cols-2 gap-6 mt-4">
@@ -3531,7 +3532,7 @@
 
                             <div data-detail-boost class="block lg:hidden mt-6 rounded-2xl border border-[#e5f0ff] bg-[#f8fbff] p-4">
                                 <div data-detail-boost-urgency class="hidden rounded-xl border border-[#ffe0a6] bg-[#fff8e6] px-4 py-3 mb-4">
-                                    <p class="text-sm font-semibold text-[#8a5a00]">Devido à alta procura pelo álbum da Copa 2026, estamos com estoque reduzido.</p>
+                                    
                                 </div>
                                 <div data-detail-boost-trust class="space-y-2 text-sm text-gray-700"></div>
                                 <div class="mt-4 rounded-xl bg-white border border-gray-200 px-4 py-3">
@@ -3574,7 +3575,7 @@
 
                             <div data-detail-boost class="hidden mt-6 rounded-2xl border border-[#e5f0ff] bg-[#f8fbff] p-4">
                                 <div data-detail-boost-urgency class="hidden rounded-xl border border-[#ffe0a6] bg-[#fff8e6] px-4 py-3 mb-4">
-                                    <p class="text-sm font-semibold text-[#8a5a00]">Devido à alta procura pelo álbum da Copa 2026, estamos com estoque reduzido.</p>
+                                    
                                 </div>
                                 <div data-detail-boost-trust class="space-y-2 text-sm text-gray-700"></div>
                                 <div class="mt-4 rounded-xl bg-white border border-gray-200 px-4 py-3">

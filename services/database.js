@@ -105,7 +105,13 @@ function getDatabaseDiagnostics() {
   return {
     hasDatabaseUrl: Boolean(process.env.DATABASE_URL),
     databaseUrlHost: process.env.DATABASE_URL
-      ? process.env.DATABASE_URL.replace(/^postgres(ql)?:\/\/[^@]+@/i, "postgresql://***@").split("/")[0]
+      ? (() => {
+          try {
+            return new URL(process.env.DATABASE_URL).hostname;
+          } catch {
+            return "inválido";
+          }
+        })()
       : null,
     sslDisabled: String(process.env.PGSSL_DISABLE || "").toLowerCase() === "true",
   };

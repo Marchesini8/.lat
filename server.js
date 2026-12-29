@@ -5,13 +5,10 @@ const cors = require('cors');
 
 const paymentRoutes = require('./routes/payments');
 const webhookRoutes = require('./routes/webhooks');
-const authRoutes = require('./routes/auth');
-const accountRoutes = require('./routes/account');
-const { getDatabaseDiagnostics, initDatabase } = require('./services/database');
 const { getEmailDiagnostics } = require('./services/emailService');
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = Number(process.env.PORT) || 3001;
 const host = '0.0.0.0';
 const indexFilePath = path.join(__dirname, 'index.html');
 
@@ -27,10 +24,7 @@ function logStartupDiagnostics() {
   console.log(`[startup] PORT=${port}`);
   console.log(`[startup] ROOT_DIR=${__dirname}`);
 
-  const database = getDatabaseDiagnostics();
-  console.log(`[startup] DATABASE_URL presente=${database.hasDatabaseUrl}`);
-  console.log(`[startup] DATABASE_URL host=${database.databaseUrlHost || 'ausente'}`);
-  console.log(`[startup] PGSSL_DISABLE=${database.sslDisabled}`);
+  console.log('[startup] AUTH_STORAGE=contas locais no navegador');
 
   const email = getEmailDiagnostics();
   console.log(`[startup] EMAIL_FROM presente=${email.hasEmailFrom}`);
@@ -45,8 +39,6 @@ app.use(express.static(__dirname, { index: false }));
 
 app.use('/api/payments', paymentRoutes);
 app.use('/api/webhooks', webhookRoutes);
-app.use('/api/auth', authRoutes);
-app.use('/api/account', accountRoutes);
 
 app.get('/health', (req, res) => {
   res.json({
@@ -57,16 +49,7 @@ app.get('/health', (req, res) => {
 });
 
 app.get('/', (req, res) => {
-  try {
-    const html = require('fs')
-      .readFileSync(indexFilePath, 'utf8')
-      .replace('__GOOGLE_CLIENT_ID__', escapeForInlineScript(process.env.GOOGLE_CLIENT_ID || ''));
-
-    res.type('html').send(html);
-  } catch (error) {
-    console.error('[startup] Falha ao carregar index.html:', error);
-    res.status(500).send('Erro ao carregar a aplicacao.');
-  }
+  res.sendFile(indexFilePath);
 });
 
 process.on('SIGTERM', () => {
@@ -87,13 +70,17 @@ process.on('unhandledRejection', (reason) => {
 
 logStartupDiagnostics();
 
-initDatabase()
-  .then(() => {
-    app.listen(port, host, () => {
-      console.log(`[startup] Servidor rodando em http://${host}:${port}`);
-    });
-  })
-  .catch((error) => {
-    console.error('[startup] Falha ao conectar no PostgreSQL:', error);
-    process.exit(1);
-  });
+const server = app.listen(port, host, () => {
+  console.log(`[startup] Servidor rodando em http://${host}:${port}`);
+});
+
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(`[startup] A porta ${port} já está ocupada. Altere PORT no arquivo .env e tente novamente.`);
+  } else {
+    console.error('[startup] Falha ao iniciar o servidor:', error);
+  }
+  process.exitCode = 1;
+});
+
+
