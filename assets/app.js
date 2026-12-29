@@ -2857,13 +2857,30 @@ function bindDetailGalleryTouch() {
 
 function getProductUrlToken(productId) {
     const product = getProductById(productId);
-    return product?.slug || String(productId);
+    if (!product) return String(productId);
+
+    const source = product.slug || product.title || `produto-${product.id}`;
+    const slug = source
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "produto";
+
+    return `${slug}-${product.id}`;
 }
 
 function getProductIdFromUrlToken(token) {
     if (!token) return null;
     const productBySlug = products.find((product) => product.slug === token);
     if (productBySlug) return productBySlug.id;
+
+    const idMatch = token.match(/-(\d+)$/);
+    if (idMatch) {
+        const productId = Number(idMatch[1]);
+        const product = getProductById(productId);
+        if (product && getProductUrlToken(productId) === token) return productId;
+    }
 
     const productId = Number(token);
     return products.some((product) => product.id === productId) ? productId : null;
