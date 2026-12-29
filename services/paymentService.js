@@ -23,7 +23,24 @@ exports.createPixPayment = async ({ items, customer, delivery }) => {
   const pixEndpoint = process.env.PAYMENT_PIX_ENDPOINT || '/transactions';
   const normalizedPixEndpoint = pixEndpoint.startsWith('/') ? pixEndpoint : `/${pixEndpoint}`;
   const apiKey = process.env.PAYMENT_API_KEY;
-  const offerHash = process.env.IRONPAY_OFFER_HASH;
+  const defaultOfferHash = process.env.IRONPAY_OFFER_HASH;
+  let offerHashByAmount = {};
+  try {
+    offerHashByAmount = JSON.parse(process.env.IRONPAY_OFFER_HASH_BY_AMOUNT || '{}');
+  } catch {
+    const error = new Error('IRONPAY_OFFER_HASH_BY_AMOUNT precisa conter um JSON válido.');
+    error.statusCode = 500;
+    throw error;
+  }
+  if (!offerHashByAmount || typeof offerHashByAmount !== 'object' || Array.isArray(offerHashByAmount)) {
+    const error = new Error('IRONPAY_OFFER_HASH_BY_AMOUNT precisa ser um objeto JSON de valores e ofertas.');
+    error.statusCode = 500;
+    throw error;
+  }
+  const hasOfferMap = Object.keys(offerHashByAmount).length > 0;
+  const offerHash = hasOfferMap
+    ? offerHashByAmount[String(totalInCents)]
+    : defaultOfferHash;
   const productHash = process.env.IRONPAY_PRODUCT_HASH;
   const postbackUrl = process.env.IRONPAY_POSTBACK_URL;
   const expireInDays = Number(process.env.IRONPAY_EXPIRE_IN_DAYS || 1);
@@ -50,7 +67,11 @@ exports.createPixPayment = async ({ items, customer, delivery }) => {
   }
 
   if (!offerHash) {
-    const error = new Error('IRONPAY_OFFER_HASH não configurado no .env');
+    const error = new Error(
+      hasOfferMap
+        ? `Não existe oferta IronPay configurada para o total de R$ ${(totalInCents / 100).toFixed(2)}.`
+        : 'IRONPAY_OFFER_HASH não configurado no .env'
+    );
     error.statusCode = 500;
     throw error;
   }
