@@ -340,6 +340,22 @@ const products = [
         searchLabel: "Ar-condicionado Samsung",
         searchTerms: ["ar condicionado", "ar split", "samsung windfree", "18000 btu", "18.000 BTU/h", "220 V"],
         description: "Ar-condicionado split Samsung com capacidade de 18.000 BTU/h e alimentação 220 V."
+    },
+    {
+        id: 31,
+        slug: "celular-samsung-s20-fe-128gb",
+        category: "tecnologia",
+        title: "Celular Samsung S20 FE 128GB",
+        price: 750.0,
+        image: "assets/samsung-s20-fe-128gb-01.jpeg",
+        gallery: [
+            "assets/samsung-s20-fe-128gb-01.jpeg",
+            "assets/samsung-s20-fe-128gb-02.jpeg",
+            "assets/samsung-s20-fe-128gb-03.jpeg"
+        ],
+        searchLabel: "Samsung S20 FE 128GB",
+        searchTerms: ["celular samsung s20", "galaxy s20 fe", "s20 fe 128gb", "samsung s20 128gb"],
+        description: "Samsung Galaxy S20 FE com 128 GB de armazenamento. As fotos mostram o aparelho azul e a embalagem do modelo S20 FE."
     }
 ];
 
