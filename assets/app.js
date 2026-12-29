@@ -328,6 +328,19 @@ const products = [
             "https://http2.mlstatic.com/D_NQ_NP_2X_865616-MLA99389801684_112025-F.webp"
         ],
         description: "Cooktop Itatiaia Essencial com 4 bocas e acabamento preto para cozinhas modernas."
+    },
+    {
+        id: 30,
+        slug: "ar-condicionado-split-samsung-18000-btuh-220v",
+        category: "eletrodomesticos",
+        title: "Ar-Condicionado Split 18.000BTU/h 220v",
+        price: 500.0,
+        image: "assets/ar-condicionado-samsung-18000-btu.jpg",
+        gallery: [
+            "assets/ar-condicionado-samsung-18000-btu.jpg",
+            "assets/ar-condicionado-samsung-18000-btu-etiqueta.jpg"
+        ],
+        description: "Ar-condicionado split Samsung com capacidade de 18.000 BTU/h e alimentação 220 V."
     }
 ];
 
