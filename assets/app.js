@@ -368,6 +368,18 @@ const products = [
         searchLabel: "TV Philco 55 Smart",
         searchTerms: ["tv philco", "philco 55", "smart tv philco", "televisao philco"],
         description: "Smart TV Philco de 55 polegadas."
+    },
+    {
+        id: 33,
+        slug: "air-fry-mondial-220v-1800w",
+        category: "eletrodomesticos",
+        title: "Air Fry Mondial 220v 1800W",
+        price: 180.0,
+        image: "assets/air-fry-mondial-220v-1800w.jpeg",
+        gallery: ["assets/air-fry-mondial-220v-1800w.jpeg"],
+        searchLabel: "Air Fry Mondial 1800W",
+        searchTerms: ["air fry mondial", "air fryer mondial", "mondial 220v", "1800w", "fritadeira mondial"],
+        description: "Air fryer Mondial de 220 V e potência de 1.800 W."
     }
 ];
 
