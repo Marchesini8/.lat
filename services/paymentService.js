@@ -19,7 +19,10 @@ exports.createPixPayment = async ({ items, customer, delivery }) => {
   }, 0);
   const totalAmount = productTotal + FIXED_SHIPPING_AMOUNT;
   const totalInCents = Math.round(totalAmount * 100);
-  const pixEndpoint = process.env.PAYMENT_PIX_ENDPOINT || '/payments';
+  const apiBaseUrl = (process.env.PAYMENT_API_URL || 'https://api.ironpayapp.com.br/api/public/v1').replace(/\/+$/, '');
+  const pixEndpoint = process.env.PAYMENT_PIX_ENDPOINT || '/transactions';
+  const normalizedPixEndpoint = pixEndpoint.startsWith('/') ? pixEndpoint : `/${pixEndpoint}`;
+  const apiKey = process.env.PAYMENT_API_KEY;
   const offerHash = process.env.IRONPAY_OFFER_HASH;
   const productHash = process.env.IRONPAY_PRODUCT_HASH;
   const postbackUrl = process.env.IRONPAY_POSTBACK_URL;
@@ -40,8 +43,8 @@ exports.createPixPayment = async ({ items, customer, delivery }) => {
     throw error;
   }
 
-  if (!process.env.PAYMENT_API_URL || !process.env.PAYMENT_API_KEY) {
-  const error = new Error('PAYMENT_API_URL ou PAYMENT_API_KEY não configurado no .env');
+  if (!apiKey) {
+    const error = new Error('PAYMENT_API_KEY não configurado no servidor.');
     error.statusCode = 500;
     throw error;
   }
@@ -60,7 +63,7 @@ exports.createPixPayment = async ({ items, customer, delivery }) => {
 
   try {
     const response = await axios.post(
-      `${process.env.PAYMENT_API_URL}${pixEndpoint}`,
+      `${apiBaseUrl}${normalizedPixEndpoint}`,
       {
         offer_hash: offerHash,
         amount: totalInCents,
@@ -93,7 +96,7 @@ exports.createPixPayment = async ({ items, customer, delivery }) => {
       },
       {
         params: {
-          api_token: process.env.PAYMENT_API_KEY,
+          api_token: apiKey,
         },
         headers: {
           'Content-Type': 'application/json',

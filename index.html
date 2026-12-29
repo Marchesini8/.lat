@@ -395,18 +395,18 @@
             display: grid;
             grid-template-columns: minmax(0, 1fr) auto;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
         }
         .desktop-header-navzone {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 18px;
             min-width: 0;
         }
         .desktop-primary-nav {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 14px;
             min-width: 0;
             white-space: nowrap;
         }
@@ -433,31 +433,31 @@
                 display: flex;
             }
             .desktop-header-bar {
-                gap: 16px;
+                gap: 12px;
             }
             .desktop-header-navzone {
-                gap: 24px;
+                gap: 18px;
             }
         }
         @media (min-width: 1280px) {
             .desktop-primary-nav {
-                gap: 22px;
+                gap: 14px;
             }
             .desktop-primary-nav .nav-link,
             .desktop-header-actions .nav-link,
             #favorites-btn {
-                font-size: 14px;
+                font-size: 13px;
             }
             .desktop-header-right {
-                gap: 16px;
-                padding-left: 18px;
+                gap: 12px;
+                padding-left: 14px;
             }
         }
         .desktop-account-trigger {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 8px;
+            gap: 4px;
+            padding: 4px 6px;
             border-radius: 999px;
             transition: background-color 0.2s ease;
             cursor: pointer;
@@ -2256,17 +2256,17 @@
                 </div>
 
                 <div class="desktop-header-right">
-                    <div id="nav-guest-actions" class="desktop-header-actions items-center gap-4 lg:gap-5 shrink-0">
+                    <div id="nav-guest-actions" class="desktop-header-actions items-center gap-3 xl:gap-4 shrink-0">
                         <button id="nav-login-btn" class="nav-link hover:text-black transition-colors" onclick="openAuthPage('login', this)">Entre</button>
                     </div>
-                    <div id="nav-user-actions" class="desktop-header-actions items-center gap-4 lg:gap-5 shrink-0">
+                    <div id="nav-user-actions" class="desktop-header-actions items-center gap-3 xl:gap-4 shrink-0">
                         <div id="nav-account-shell" class="desktop-account-shell hidden">
                             <button id="nav-account-btn" type="button" class="desktop-account-trigger">
                                 <span class="desktop-account-avatar">
                             <img id="desktop-account-avatar-image" src="" alt="Avatar do usuário" class="hidden">
                                     <span id="desktop-account-avatar-fallback">M</span>
                                 </span>
-                                <span id="desktop-account-name" class="max-w-[68px] xl:max-w-[84px] truncate text-[13px] font-semibold text-gray-800">Minha conta</span>
+                                <span id="desktop-account-name" class="max-w-[60px] xl:max-w-[70px] truncate text-[13px] font-semibold text-gray-800">Minha conta</span>
                                 <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white/70">
                                     <i data-lucide="chevron-down" class="w-4 h-4 text-gray-600"></i>
                                 </span>
@@ -2316,7 +2316,7 @@
                             </div>
                         </div>
                     </div>
-                    <div id="nav-common-actions" class="desktop-header-actions items-center gap-4 lg:gap-5 shrink-0">
+                    <div id="nav-common-actions" class="desktop-header-actions items-center gap-3 xl:gap-4 shrink-0">
                         <div id="favorites-shell" class="desktop-account-shell">
                             <button id="favorites-btn" type="button" class="nav-link hover:text-black transition-colors relative" onclick="toggleFavoritesMenu(event)">
                                 Favoritos
@@ -2503,48 +2503,48 @@
                 <div id="home-shortcuts-grid" class="max-w-[790px] mx-auto grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">
                     <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
                         <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Frete grátis</h3>
-                        <div class="flex items-center justify-center h-16">
-                            <img src="assets/new-buyer.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
+                        <div class="flex items-center justify-center h-[72px]">
+                            <img src="assets/new-buyer.svg" alt="" aria-hidden="true" class="w-[72px] h-[72px] object-contain">
                         </div>
                         <p class="text-[9px] text-[#333] leading-3 text-center">Benefício por ser sua primeira compra.</p>
                         <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="navigateToSection('products')">Mostrar produtos</button>
                     </div>
                     <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
                         <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Entre na sua conta</h3>
-                        <div class="flex items-center justify-center h-16">
-                            <img src="assets/registration-da.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
+                        <div class="flex items-center justify-center h-[72px]">
+                            <img src="assets/registration-da.svg" alt="" aria-hidden="true" class="w-[72px] h-[72px] object-contain">
                         </div>
                         <p class="text-[9px] text-[#333] leading-3 text-center">Aproveite ofertas para comprar tudo que quiser.</p>
                         <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="openAuthPage('login')">Entrar na sua conta</button>
                     </div>
                     <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
                         <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Insira sua localização</h3>
-                        <div class="flex items-center justify-center h-16">
-                            <img src="assets/location.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
+                        <div class="flex items-center justify-center h-[72px]">
+                            <img src="assets/location.svg" alt="" aria-hidden="true" class="w-[72px] h-[72px] object-contain">
                         </div>
                         <p class="text-[9px] text-[#333] leading-3 text-center">Confira os custos e prazos de entrega.</p>
                         <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="openAddressManager()">Informar localização</button>
                     </div>
                     <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
                         <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Meios de pagamento</h3>
-                        <div class="flex items-center justify-center h-16">
-                            <img src="assets/payment-methods.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
+                        <div class="flex items-center justify-center h-[72px]">
+                            <img src="assets/payment-methods.svg" alt="" aria-hidden="true" class="w-[72px] h-[72px] object-contain">
                         </div>
                         <p class="text-[9px] text-[#333] leading-3 text-center">Pague suas compras com rapidez e segurança.</p>
                         <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="navigateToSection('offers')">Mostrar meios</button>
                     </div>
                     <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
                         <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Menos de R$100</h3>
-                        <div class="flex items-center justify-center h-16">
-                            <img src="assets/mlb-low-price-product.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
+                        <div class="flex items-center justify-center h-[72px]">
+                            <img src="assets/mlb-low-price-product.svg" alt="" aria-hidden="true" class="w-[72px] h-[72px] object-contain">
                         </div>
                         <p class="text-[9px] text-[#333] leading-3 text-center">Confira produtos com preços baixos.</p>
                         <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="navigateToSection('products')">Mostrar produtos</button>
                     </div>
                     <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
                         <h3 class="text-[9px] leading-3 font-semibold text-[#333]">Mais vendidos</h3>
-                        <div class="flex items-center justify-center h-16">
-                            <img src="assets/top-sale.svg" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
+                        <div class="flex items-center justify-center h-[72px]">
+                            <img src="assets/top-sale.svg" alt="" aria-hidden="true" class="w-[72px] h-[72px] object-contain">
                         </div>
                         <p class="text-[9px] text-[#333] leading-3 text-center">Explore os produtos que são tendência.</p>
                         <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="navigateToSection('products')">Ir para Mais vendidos</button>

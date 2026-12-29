@@ -1867,8 +1867,8 @@ function renderHomeShortcuts() {
     container.innerHTML = cards.map((card) => `
         <div class="shortcut-card h-[190px] p-2.5 flex flex-col gap-1.5 hover:-translate-y-1 transition-transform">
             <h3 class="text-[9px] leading-3 font-semibold text-[#333]">${card.title}</h3>
-            <div class="flex items-center justify-center h-16">
-                <img src="${card.image}" alt="" aria-hidden="true" class="w-16 h-16 object-contain">
+            <div class="flex items-center justify-center h-[72px]">
+                <img src="${card.image}" alt="" aria-hidden="true" class="w-[72px] h-[72px] object-contain">
             </div>
             <p class="text-[9px] text-[#333] leading-3 text-center">${card.copy}</p>
             <button class="shortcut-cta rounded-md py-1 text-[8px] leading-3 font-semibold mt-auto" onclick="${card.action}">${card.cta}</button>
@@ -3928,8 +3928,13 @@ async function startPixCheckout() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "Falha ao gerar pagamento");
+        let data = {};
+        try {
+            data = await response.json();
+        } catch {
+            data = {};
+        }
+        if (!response.ok) throw new Error(data.error || `Falha ao gerar pagamento (HTTP ${response.status}).`);
 
         const pixCode = data.pix_code || data.pix_qr_code || (data.transaction_hash ? `PIX_HASH_${data.transaction_hash}` : "");
         if (!pixCode) throw new Error("A IronPay não retornou um código PIX válido.");
@@ -3945,7 +3950,7 @@ async function startPixCheckout() {
         goToCheckStep("pix");
     } catch (error) {
         console.error(error);
-        alert("Erro de conexão com o servidor.");
+        alert(error?.message || "Erro de conexão com o servidor.");
     } finally {
         setButtonLoading("checkout-confirm-btn", false, "", "Confirmar a compra");
     }
