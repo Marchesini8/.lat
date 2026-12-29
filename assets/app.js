@@ -337,6 +337,7 @@ const products = [
         price: 500.0,
         image: "assets/ar-condicionado-samsung-18000-btu.png",
         gallery: ["assets/ar-condicionado-samsung-18000-btu.png"],
+        searchTerms: ["ar condicionado", "ar split", "samsung windfree", "18000 btu", "18.000 BTU/h", "220 V"],
         description: "Ar-condicionado split Samsung com capacidade de 18.000 BTU/h e alimentação 220 V."
     }
 ];
@@ -1340,7 +1341,22 @@ function normalizeSearchText(value) {
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
+        .replace(/([a-z])([0-9])/g, "$1 $2")
+        .replace(/([0-9])([a-z])/g, "$1 $2")
+        .replace(/[^a-z0-9]+/g, " ")
+        .replace(/\s+/g, " ")
         .trim();
+}
+
+function getProductSearchHaystack(product) {
+    const meta = getProductDetailMeta(product);
+    return normalizeSearchText([
+        product.title,
+        product.description,
+        ...(Array.isArray(product.searchTerms) ? product.searchTerms : []),
+        meta.brand,
+        meta.breadcrumb
+    ].join(" "));
 }
 
 function prioritizeDailyOffers(productList) {
@@ -1359,32 +1375,14 @@ function getFilteredProducts() {
     const query = normalizeSearchText(appState.searchQuery);
     if (!query) return prioritizeDailyOffers(products);
 
-    return products.filter((product) => {
-        const meta = getProductDetailMeta(product);
-        const haystack = normalizeSearchText([
-            product.title,
-            product.description,
-            meta.brand,
-            meta.breadcrumb
-        ].join(" "));
-        return haystack.includes(query);
-    });
+    return products.filter((product) => getProductSearchHaystack(product).includes(query));
 }
 
 function findProductsByQuery(rawQuery = "") {
     const query = normalizeSearchText(rawQuery);
     if (!query) return [];
 
-    return products.filter((product) => {
-        const meta = getProductDetailMeta(product);
-        const haystack = normalizeSearchText([
-            product.title,
-            product.description,
-            meta.brand,
-            meta.breadcrumb
-        ].join(" "));
-        return haystack.includes(query);
-    });
+    return products.filter((product) => getProductSearchHaystack(product).includes(query));
 }
 
 function renderMobileCategoryShortcuts() {
