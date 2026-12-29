@@ -335,11 +335,8 @@ const products = [
         category: "eletrodomesticos",
         title: "Ar-Condicionado Split 18.000BTU/h 220v",
         price: 500.0,
-        image: "assets/ar-condicionado-samsung-18000-btu.jpg",
-        gallery: [
-            "assets/ar-condicionado-samsung-18000-btu.jpg",
-            "assets/ar-condicionado-samsung-18000-btu-etiqueta.jpg"
-        ],
+        image: "assets/ar-condicionado-samsung-18000-btu.png",
+        gallery: ["assets/ar-condicionado-samsung-18000-btu.png"],
         description: "Ar-condicionado split Samsung com capacidade de 18.000 BTU/h e alimentação 220 V."
     }
 ];
