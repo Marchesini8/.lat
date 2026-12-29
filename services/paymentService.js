@@ -34,7 +34,7 @@ exports.createPixPayment = async ({ items, customer, delivery }) => {
     price: Math.round(normalizeItemPrice(item) * 100),
     quantity: Number(item?.qty || item?.quantity || 1),
     operation_type: 1,
-    tangible: false,
+    tangible: true,
   }));
 
   if (!cart.length || totalInCents <= 0) {
@@ -68,6 +68,7 @@ exports.createPixPayment = async ({ items, customer, delivery }) => {
         offer_hash: offerHash,
         amount: totalInCents,
         payment_method: 'pix',
+        installments: 1,
         expire_in_days: expireInDays,
         transaction_origin: 'api',
         postback_url: postbackUrl,
@@ -155,7 +156,11 @@ exports.createPixPayment = async ({ items, customer, delivery }) => {
     };
   } catch (error) {
     const providerError = error.response?.data || error.message;
-    console.error('Erro ao criar pagamento na IronPay:', providerError);
+    console.error('Erro ao criar pagamento na IronPay:', {
+      status: error.response?.status || null,
+      code: error.code || null,
+      response: providerError,
+    });
 
     const paymentError = new Error(
       `Falha ao gerar PIX na IronPay: ${typeof providerError === 'string' ? providerError : JSON.stringify(providerError)}`
